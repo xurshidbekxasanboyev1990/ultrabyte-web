@@ -1,0 +1,26 @@
+<section id="projects" class="projects" appInView (inView)="onInView()">
+    @if (showTitle) {
+    <h2 class="section-title center">Loyihalarim</h2>
+    <p class="muted center">
+        Quyida men yaratgan UX/UI dizayn ishlari jamlangan. Har bir loyiha foydalanuvchi ehtiyojini tushunish,
+        qulaylik yaratish va estetikani saqlash asosida ishlab chiqilgan.
+    </p>
+    }
+
+    @if (isVisible) {
+    <div class="grid" @staggerCards>
+        @for (project of displayedProjects; track project.id) {
+        <a class="card" routerLink="/projects">
+            <img [src]="project.image" [alt]="project.name" loading="lazy">
+            <span class="chip">{{ showAll ? project.name : "Ko'rish" }}</span>
+        </a>
+        }
+    </div>
+    }
+
+    @if (!showAll) {
+    <div class="center mt-24">
+        <a class="btn btn--pill" routerLink="/projects">Barchasi</a>
+    </div>
+    }
+</section>

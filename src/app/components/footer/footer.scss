@@ -1,0 +1,125 @@
+.footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(0, 0, 0, 0.20);
+    padding-top: 26px;
+    margin-top: 60px;
+}
+
+.footer__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.6fr 0.9fr;
+    gap: 24px;
+    padding-bottom: 22px;
+}
+
+.brand--footer {
+    margin-bottom: 10px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.brand__icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    box-shadow: 0 10px 24px rgba(18, 227, 139, 0.18);
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 7px;
+    }
+}
+
+.brand__text {
+    font-size: 14px;
+    letter-spacing: 0.2px;
+}
+
+.footer__col {
+    h4 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        color: var(--text);
+    }
+
+    a {
+        display: block;
+        color: rgba(234, 242, 242, 0.70);
+        font-size: 12px;
+        padding: 6px 0;
+        transition: all 0.2s ease;
+
+        &:hover {
+            color: var(--green);
+            transform: translateX(4px);
+        }
+    }
+}
+
+.mini-form {
+    display: grid;
+    gap: 10px;
+
+    input,
+    textarea {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 12px;
+        color: rgba(234, 242, 242, 0.88);
+        outline: none;
+        font-size: 12px;
+        font-family: inherit;
+        transition: all 0.2s ease;
+
+        &::placeholder {
+            color: rgba(234, 242, 242, 0.4);
+        }
+
+        &:focus {
+            border-color: rgba(18, 227, 139, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+    }
+
+    textarea {
+        resize: none;
+        min-height: 80px;
+    }
+}
+
+.footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 12px 0;
+}
+
+.bottom__inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+// Responsive
+@media (max-width: 900px) {
+    .footer__inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 520px) {
+    .bottom__inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}

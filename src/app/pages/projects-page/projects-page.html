@@ -1,0 +1,13 @@
+<div class="container projects-page" @pageAnimation>
+    <h1 class="page-title">Barcha loyihalar</h1>
+    <p class="muted">
+        Bu sahifada hamma loyihalar to'liq ro'yxatda turadi. Keyin xohlasangiz: har bir loyiha uchun alohida "detail"
+        sahifa ham qilamiz.
+    </p>
+
+    <app-projects [showAll]="true" [showTitle]="false" />
+
+    <div class="center mt-24">
+        <a class="btn btn--pill" routerLink="/">Bosh sahifaga qaytish</a>
+    </div>
+</div>

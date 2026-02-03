@@ -1,0 +1,93 @@
+<div class="container pfp" appInView (inView)="onInView()">
+    @if (isVisible) {
+    <!-- Header Card -->
+    <div class="pfp-header" @fadeInUp>
+        <div class="pfp-header__left">
+            <img class="pfp-avatar" src="images/profil0.png" alt="Behruz" loading="lazy">
+            <div class="pfp-info">
+                <div class="pfp-label">Profil</div>
+                <h1 class="pfp-name">Behruz Obidjonov</h1>
+                <p class="pfp-role">UX/UI dizayner • O'qituvchi • Texnologiyaga oshno</p>
+
+                <div class="pfp-tags">
+                    @for (tag of tags; track tag) {
+                    <span class="pfp-tag">{{ tag }}</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="pfp-header__right">
+            <a class="btn btn--pill" routerLink="/projects">Loyihalarim</a>
+            <a class="btn" routerLink="/" fragment="contact">Bog'lanish</a>
+        </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="pfp-grid" @staggerCards>
+        <!-- About Card -->
+        <article class="pfp-card">
+            <h3 class="pfp-card__title">Men haqimda</h3>
+            <p class="pfp-card__text">
+                Men UX/UI dizayner va kompyuter savodxonligi bo'yicha o'qituvchiman.
+                Foydalanuvchi uchun qulay, intuitiv va estetik interfeyslar yaratishga ixtisoslashganman.
+                Har bir loyiha — muammo yechimi va o'ylangan dizayn.
+            </p>
+        </article>
+
+        <!-- Stats Card -->
+        <article class="pfp-card">
+            <h3 class="pfp-card__title">Statistika</h3>
+            <div class="pfp-stats">
+                @for (stat of stats; track stat.label) {
+                <div class="pfp-stat">
+                    <div class="pfp-stat__num">{{ stat.value }}</div>
+                    <div class="pfp-stat__lbl">{{ stat.label }}</div>
+                </div>
+                }
+            </div>
+        </article>
+
+        <!-- Interests Card -->
+        <article class="pfp-card">
+            <h3 class="pfp-card__title">Qiziqishlarim</h3>
+            <div class="pfp-chips">
+                @for (interest of interests; track interest) {
+                <span class="pfp-tag">{{ interest }}</span>
+                }
+            </div>
+        </article>
+
+        <!-- Skills Card -->
+        <article class="pfp-card">
+            <h3 class="pfp-card__title">Ko'nikmalar</h3>
+            @for (skill of skills; track skill.name) {
+            <div class="pfp-skill">
+                <div class="pfp-skill__top">
+                    <span>{{ skill.name }}</span>
+                    <span class="pfp-skill__pct">{{ skill.percentage }}%</span>
+                </div>
+                <div class="pfp-skill__bar">
+                    <span [style.width.%]="skill.percentage" @skillBarAnimation></span>
+                </div>
+            </div>
+            }
+        </article>
+
+        <!-- Contact Card (Wide) -->
+        <article class="pfp-card pfp-card--wide">
+            <h3 class="pfp-card__title">Bog'lanish</h3>
+            <div class="pfp-contact">
+                @for (link of socialLinks; track link.name) {
+                <a class="pfp-social" [href]="link.url" target="_blank" rel="noreferrer">{{ link.name }}</a>
+                }
+
+                <div class="pfp-contact-info">
+                    <div><span class="muted">Email:</span> <b>bolaoddiy143&#64;gmail.com</b></div>
+                    <div><span class="muted">Manzil:</span> <b>Andijon, Paxtaobod</b></div>
+                </div>
+            </div>
+        </article>
+    </div>
+    }
+</div>

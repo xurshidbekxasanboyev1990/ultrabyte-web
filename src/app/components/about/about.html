@@ -1,0 +1,34 @@
+<section id="about" class="about" appInView (inView)="onInView()">
+  @if (isVisible) {
+  <div class="about__leftWrap" @slideInLeft>
+    <span class="ring"></span>
+    <img class="about__left" src="images/Group_237596.png" alt="Behruz" loading="lazy">
+  </div>
+
+  <div class="about__right" @slideInRight>
+    <h2 class="section-title">Haqimda <span class="mini-dot"></span></h2>
+
+    <p class="about__text">
+      Men <b class="accent">Behruz Obidjonovman</b> — UX/UI dizayner, kompyuter savodxonligi bo'yicha o'qituvchi va
+      texnologiyaga oshno inson.
+      2 yildan ortiq vaqt davomida o'quv markazida o'qituvchi sifatida ishlaganman. Kompyuter savodxonligi bo'yicha
+      yuzlab yoshlar va kattalarga bilim berganman. Aynan shu tajriba menga insonlar bilan qanday aloqa o'rnatish,
+      ularning ehtiyojlarini tushunish va ularga qulay yechimlar yaratishni o'rgatdi.
+      <br><br>
+      So'nggi yillarda esa UX/UI dizayn sohasi menga yaqin bo'la boshladi. Bu yo'nalishda o'zim mustaqil o'rgandim,
+      ko'plab amaliy loyihalarda qatnashdim va zamonaviy dizayn trendlarini chuqur o'rgandim.
+      Mening yondashuvim — bu har bir foydalanuvchi uchun oson, tushunarli va chiroyli interfeys yaratish.
+      Dizayn men uchun faqat tashqi ko'rinish emas, balki yechim, tushunish va hissiyot.
+    </p>
+
+    <div class="socialRow">
+      @for (link of socialLinks; track link.name) {
+      <a class="social-btn" [href]="link.url" target="_blank" rel="noreferrer">
+        <img class="icon" [src]="link.icon" [alt]="link.name" loading="lazy">
+        {{ link.name }}
+      </a>
+      }
+    </div>
+  </div>
+  }
+</section>

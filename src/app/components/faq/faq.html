@@ -1,0 +1,19 @@
+<section class="faq" @fadeInUp>
+    <h2 class="section-title center">Savollar</h2>
+
+    @for (faq of faqs; track faq.id; let i = $index) {
+    <div class="qa" [class.open]="isFaqOpen(i)">
+        <div class="qa__header" (click)="toggleFaq(i)">
+            <span class="qa__question">{{ faq.question }}</span>
+            <span class="qa__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </span>
+        </div>
+        <div class="qa__body" [@accordionAnimation]="isFaqOpen(i) ? 'open' : 'closed'">
+            <p>{{ faq.answer }}</p>
+        </div>
+    </div>
+    }
+</section>

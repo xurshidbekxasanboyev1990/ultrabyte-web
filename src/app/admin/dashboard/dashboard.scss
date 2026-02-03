@@ -1,0 +1,262 @@
+.dashboard {
+    max-width: 1200px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+}
+
+.page-desc {
+    color: var(--muted);
+    margin: 8px 0 32px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 32px 0 16px;
+}
+
+// Stats Grid
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--stroke);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    &__icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        &--blue {
+            background: rgba(59, 130, 246, 0.15);
+
+            svg {
+                stroke: #3b82f6;
+            }
+        }
+
+        &--purple {
+            background: rgba(139, 92, 246, 0.15);
+
+            svg {
+                stroke: #8b5cf6;
+            }
+        }
+
+        &--green {
+            background: rgba(18, 227, 139, 0.15);
+
+            svg {
+                stroke: var(--green);
+            }
+        }
+
+        &--orange {
+            background: rgba(249, 115, 22, 0.15);
+
+            svg {
+                stroke: #f97316;
+            }
+        }
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__value {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1;
+    }
+
+    &__label {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 4px;
+    }
+}
+
+// Actions Grid
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.action-card {
+    background: var(--bg2);
+    border: 1px solid var(--stroke);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: var(--green);
+        transform: translateY(-2px);
+
+        .action-card__icon {
+            background: rgba(18, 227, 139, 0.2);
+
+            svg {
+                stroke: var(--green);
+            }
+        }
+    }
+
+    &__icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+
+        svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--muted);
+            transition: stroke 0.2s ease;
+        }
+    }
+
+    span {
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 500;
+    }
+}
+
+// Messages List
+.messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message-item {
+    background: var(--bg2);
+    border: 1px solid var(--stroke);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s ease;
+
+    &.unread {
+        border-color: rgba(18, 227, 139, 0.3);
+        background: rgba(18, 227, 139, 0.05);
+    }
+
+    &:hover {
+        transform: translateX(4px);
+    }
+
+    &__avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--green), var(--green2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--bg1);
+        font-weight: 600;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    &__content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 4px;
+    }
+
+    &__name {
+        font-weight: 600;
+        color: var(--text);
+    }
+
+    &__email {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    &__text {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__badge {
+        background: var(--green);
+        color: var(--bg1);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 8px;
+        flex-shrink: 0;
+    }
+}
+
+.view-all {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--green);
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    &:hover {
+        color: var(--green2);
+        transform: translateX(4px);
+    }
+}

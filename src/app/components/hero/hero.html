@@ -1,0 +1,32 @@
+<section class="hero" appInView (inView)="onInView()">
+  @if (isVisible) {
+  <div class="hero__left" @slideInLeft>
+    <a class="pill" href="https://t.me/behruz_portfolio" target="_blank" rel="noreferrer">
+      <span class="pill__icon">
+        <img src="images/teleegram.png" alt="Telegram" loading="lazy">
+      </span>
+      Telegram kanalga o'tish
+    </a>
+
+    <p class="hero__hi">Assalomu alaykum,</p>
+
+    <h1 class="hero__title">
+      Men <span class="accent">Behruz</span> Obidjonov<br>
+      <span class="accent2">UX/UI dizaynerman.</span>
+    </h1>
+
+    <p class="hero__desc">
+      Men foydalanuvchilar uchun qulay, intuitiv va estetik interfeyslar yaratishga ixtisoslashgan UX/UI dizaynerman.
+      <br><br>
+      Har bir piksel — bu oddiy tasvir emas, balki muammoning aniq va o'ylangan yechimidir.
+      Har bir loyiha — bu nafaqat dizayn, balki g'oyani shakllantirish.
+      Mening vazifam — funksionallik va go'zallik o'rtasida mukammal muvozanat topishdir.
+    </p>
+  </div>
+
+  <div class="hero__right" @slideInRight>
+    <img class="hero__img" src="images/Group_237610.png" alt="Behruz" loading="lazy">
+    <div class="dots"></div>
+  </div>
+  }
+</section>

@@ -1,0 +1,59 @@
+<footer id="contact" class="footer" @fadeInUp>
+  <div class="container footer__inner">
+    <div class="footer__col">
+      <div class="brand brand--footer">
+        <span class="brand__icon">
+          <img src="images/logo.png" alt="Logo">
+        </span>
+        <span class="brand__text">My Portfolio</span>
+      </div>
+      <p class="muted">
+        Men o'zimni professional deb hisoblamiman lekin idea va boshqa narsalarda yaxshi natijalarni ko'rsata olaman.
+        Qonun qoidalar men uchun emas, shunchaki ishni bajaraman. Kech qachon pulni 1-o'ringa qo'ymang!!
+      </p>
+    </div>
+
+    <div class="footer__col">
+      <h4>Ko'proq</h4>
+      <a routerLink="/" fragment="about">Haqimda</a>
+      <a routerLink="/projects">Loyihalarim</a>
+      <a routerLink="/" fragment="contact">Bog'lanish</a>
+      <a href="#">Ijtimoiy tarmoqlarim</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Murojat uchun....</h4>
+      <form class="mini-form" (ngSubmit)="onSubmit()">
+        <input 
+          type="text" 
+          placeholder="Ism" 
+          [(ngModel)]="contactForm.name"
+          name="name"
+          required
+        />
+        <input 
+          type="email" 
+          placeholder="Email" 
+          [(ngModel)]="contactForm.email"
+          name="email"
+          required
+        />
+        <textarea 
+          rows="3" 
+          placeholder="Xabar..."
+          [(ngModel)]="contactForm.message"
+          name="message"
+          required
+        ></textarea>
+        <button class="btn btn--small" type="submit">Yuborish</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container bottom__inner">
+      <span class="muted">© 2026. Behruz Portfolio</span>
+      <span class="muted">Powered by bolaoddiy143@gmail.com</span>
+    </div>
+  </div>
+</footer>

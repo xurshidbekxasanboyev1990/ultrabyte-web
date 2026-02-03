@@ -1,0 +1,15 @@
+<div class="stats-wrapper" appInView (inView)="onInView()">
+  @if (isVisible) {
+  <div class="stats" @statsAnimation>
+    @for (stat of stats; track stat.label; let i = $index) {
+    <div class="stat">
+      <div class="stat__num">{{ formatNumber(stat.current) }}{{ stat.suffix }}</div>
+      <div class="stat__lbl">{{ stat.label }}</div>
+    </div>
+    @if (i < stats.length - 1) { <div class="divider">
+  </div>
+  }
+  }
+</div>
+}
+</div>
